@@ -25,3 +25,94 @@
 
 ## NOSQL
 Каждое небесное тело представляет из себя документ. Отличие от SQL заключается в том, что поля `distance`, `galactic_latitude`, `galactic_longitude` находятся в объекте `coords`, а поля `barred`, `multiple`, `rings`, `compact` - в объекте `galactic_info`, который может отсутствовать у некоторых тел.
+
+# Объем информации БД
+
+## MongoDB (чистый объем):
+1. celestial_body:
+	PGC - 8B
+	name - 50B
+	type - 2B
+	brightness - 8B
+	radial_speed - 8B
+
+2. galactic_info:
+	barred - 2B
+	multiple - 2B
+	rings - 2B
+	compact - 2B
+	diameter_log - 8B
+
+3. coords:
+	distance - 8B
+	galactic_longitude - 8B
+	galactic_latitude - 8B
+
+Тогда чистый объем информации будет равен N * (size(celestial_body) + size(galactic_info) + size(coords)) = 110 * (N + M), где N - количество галактик, M - количество всех остальных объектов
+
+# MongoDb (фактический объем):
+
+1. celestial_body:
+	_id - 12B
+	PGC - 8B
+	name - 50B
+	type - 2B
+	brightness - 8B
+	radial_speed - 8B
+
+2. galactic_info:
+	_id - 12B
+	barred - 2B
+	multiple - 2B
+	rings - 2B
+	compact - 2B
+	diameter_log - 8B
+
+3. coords:
+	_id - 12B
+	distance - 8B
+	galactic_longitude - 8B
+	galactic_latitude - 8B
+
+Фактический объем будет зависеть от типа хранимого объекта т.к. для звезд galactic_info хранится не будет. Обозначим за N количество галактик, за M - количество всех остальных объектов.
+Тогда фактический объем будет составлять N * (size(celestial_body) + size(galactic_info) + size(coords)) + M * (size(celestial_body) + size(coords)) = 152 * N + 124 * M
+
+Пусть M = 5N, то чистый объем равен 660N, фактический объем 772N, 660N/772M = 1.17, чем больше в данных будет не галактик, тем менее избыточными будут данные.
+
+# SQL (чистый объем):
+
+PGC - 8B
+name - 50B
+type - 2B
+brightness - 8B
+radial_speed - 8B
+barred - 2B
+multiple - 2B
+rings - 2B
+compact - 2B
+diameter_log - 8B
+distance - 8B
+galactic_longitude - 8B
+galactic_latitude - 8B
+
+
+Тогда чистый объем информации будет равен N * (size(celestial_body) + size(galactic_info) + size(coords)) = 110 * N, где N - количество небесных тел
+
+# SQL (фактический объем):
+
+PGC - 8B (первичный ключ)
+name - 50B
+type - 2B
+brightness - 8B
+radial_speed - 8B
+barred - 2B
+multiple - 2B
+rings - 2B
+compact - 2B
+diameter_log - 8B
+distance - 8B
+galactic_longitude - 8B
+galactic_latitude - 8B
+
+Тогда фактический объем информации будет равен N * (size(celestial_body) + size(galactic_info) + size(coords)) = 110 * N, где N - количество небесных тел.
+Избыточность данных 1.
