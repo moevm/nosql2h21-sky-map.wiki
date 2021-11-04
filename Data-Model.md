@@ -30,49 +30,49 @@
 
 ## MongoDB (чистый объем):
 1. celestial_body:
-	* PGC - 8B
-        * name - 50B
-        * type - 2B
-        * brightness - 8B
-        * radial_speed - 8B
+* PGC - 8B
+* name - 50B
+* type - 2B
+* brightness - 8B
+* radial_speed - 8B
 
 2. galactic_info:
-	* barred - 2B
-        * multiple - 2B
-        * rings - 2B
-        * compact - 2B
-        * diameter_log - 8B
+* barred - 2B
+* multiple - 2B
+* rings - 2B
+* compact - 2B
+* diameter_log - 8B
 
 3. coords:
-	* distance - 8B
-        * galactic_longitude - 8B
-        * galactic_latitude - 8B
+* distance - 8B
+* galactic_longitude - 8B
+* galactic_latitude - 8B
 
 Тогда чистый объем информации будет равен N * (size(celestial_body) + size(galactic_info) + size(coords)) = 110 * (N + M), где N - количество галактик, M - количество всех остальных объектов
 
 # MongoDb (фактический объем):
 
 1. celestial_body:
-	* _id - 12B
-        * PGC - 8B
-        * name - 50B
-        * type - 2B
-        * brightness - 8B
-        * radial_speed - 8B
+* _id - 12B
+* PGC - 8B
+* name - 50B
+* type - 2B
+* brightness - 8B
+* radial_speed - 8B
 
 2. galactic_info:
-	* _id - 12B
-        * barred - 2B
-        * multiple - 2B
-        * rings - 2B
-        * compact - 2B
-        * diameter_log - 8B
+* _id - 12B
+* barred - 2B
+* multiple - 2B
+* rings - 2B
+* compact - 2B
+* diameter_log - 8B
 
 3. coords:
-	* _id - 12B
-        * distance - 8B
-        * galactic_longitude - 8B
-        * galactic_latitude - 8B
+* _id - 12B
+* distance - 8B
+* galactic_longitude - 8B
+* galactic_latitude - 8B
 
 Фактический объем будет зависеть от типа хранимого объекта т.к. для звезд galactic_info хранится не будет. Обозначим за N количество галактик, за M - количество всех остальных объектов.
 Тогда фактический объем будет составлять N * (size(celestial_body) + size(galactic_info) + size(coords)) + M * (size(celestial_body) + size(coords)) = 152 * N + 124 * M
