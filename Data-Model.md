@@ -1,9 +1,10 @@
 # Схемы данных
 
 ## SQL
-
+![](https://github.com/moevm/nosql2h21-sky-map/blob/main/info/sql_diag.jpg)
 
 ## NOSQL
+![](https://github.com/moevm/nosql2h21-sky-map/blob/main/info/nosql_diag.jpg)
 
 # Список сущностей
 
