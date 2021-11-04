@@ -128,17 +128,65 @@
 
 1. Выбрать все галактики, которые дальше от солнца, чем 20 мегапарсек, и логарифм диаметра у нее меньше 0.5:
 
+```SQL
 SELECT * 
-WHERE modbest > 20 and objtype = 'G' and logd25 < 0.5
+WHERE distance > 20 and type = "G" and diameter_log < 0.5
+```
 
 2. Добавление данных:
 
+```SQL
 INSERT INTO celestial_body VALUES(...)
+```
 
 3. Поиск объекта по идентификационному номеру:
 
+```SQL
 SELECT *
-WHERE pgc = "4659362"
+WHERE pgc = 4659362
+```
+
+## NOSQL
+
+1. Выбрать все галактики, которые дальше от солнца, чем 20 мегапарсек, и логарифм диаметра у нее меньше 0.5:
+
+```Python
+db.skymap.find({
+ distance: { $gte: 20},
+ diameter_log: { $lte: 0.5 },
+ type: { "G" }
+})
+```
+
+2. Добавление данных:
+
+```Python
+db.skymap.insert_one({
+    "pgc": 2026386,
+    "name": "PGC2026386",
+    "type": "G",
+    "coords": {
+        "distance": 42.397,
+        "galactic_longitude": 192.7258661,
+        "galactic_latitude": 61.2064296
+    },
+    "galactic_info" : {
+        "barred": False,
+        "multiple": False,
+        "rings": False,
+        "compact": False,
+        "diameter_log":  0.45
+    },
+    "brightness": 23.664,
+    "radial_speed": -28280.3
+})
+```
+
+3. Поиск объекта по идентификационному номеру:
+
+```Python
+db.skymap.find({ pgc: 4659362 })
+```
 
 # Сравнение моделей.
 
